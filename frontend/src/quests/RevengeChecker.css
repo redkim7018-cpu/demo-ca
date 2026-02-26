@@ -1,0 +1,123 @@
+/* RevengeChecker.css */
+
+/* ------------------------------------------------------------------
+ * 1. 기본 컨테이너 (고정 크기 및 전체 컨테이너 스타일)
+ * ------------------------------------------------------------------ */
+.RevengeChecker-container {
+    width: 800px;
+    height: 600px;
+    
+    /* 전체적인 구조 */
+    border: 5px solid #00c4ff; /* 대비를 위한 밝은 파란색 테두리 */
+    box-shadow: 0 0 15px rgba(0, 196, 255, 0.6); /* 상자 주변의 부드러운 빛 효과 */
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    
+    /* 레트로 기본 스타일 */
+    font-size: 1.1em; /* 적절한 기본 크기 */
+    background-color: #003366; /* 메인 상자를 위한 짙은 네이비 블루 */
+    color: #c0c0c0; /* 높은 대비를 위한 밝은 회색 텍스트 (터미널 느낌) */
+}
+
+/* 중복 클래스 정의 수정 - 올바른 기본 색상 적용 보장 */
+.RevengeChecker-container {
+    font-size: 1.1em;
+    background-color: #003366; 
+    color: #c0c0c0;
+}
+
+/* ------------------------------------------------------------------
+ * 2. 테마 스타일 (특정 요소 조정)
+ * ------------------------------------------------------------------ */
+
+
+/* 테마: 빨강/노랑 헤딩 스타일 (미션 목표) */
+.RevengeChecker-theme-blue h3 {
+    color: #ffcc00; /* 헤딩을 위한 노란색/금색 */
+    text-align: center;
+    /* 평평하고 레트로한 모양을 위해 텍스트 그림자 제거 */
+    border-bottom: 3px dashed #cc0000;
+    padding-bottom: 15px; /* 패딩 증가 */
+    margin-top: 0;
+    font-size: 2.2em; /* 고정 크기 */
+    text-transform: uppercase;
+}
+
+/* 테마: 메인 단락 텍스트 스타일링 */
+.RevengeChecker-theme-blue p {
+    text-align: center;
+    font-size: 1em;
+    line-height: 1.1; /* 더 나은 흐름을 위해 행 높이 증가 */
+    margin: 10px auto;
+    max-width: 90%;
+    color: white; /* 중요한 지침은 밝은 흰색으로 표시 */
+}
+
+/* 테마: 전체 상태 표시줄 - 중앙 정렬 및 하이라이트 */
+.RevengeChecker-theme-blue .RevengeChecker-status p:nth-of-type(2) {
+    /* 글꼴 크기 수정: 1em에서 1.8em */
+    font-size: 1em;
+    font-weight: 900;
+    color: #00ff00; /* 상태 강조를 위해 밝은 녹색 사용 */
+    margin: 20px auto;
+}
+
+/* 테마: 미션 로그 상자 */
+.RevengeChecker-theme-blue .RevengeChecker-log-box {
+    background-color: #001a40; /* 매우 어두운 내부 상자 */
+    color: #c0c0c0; 
+    border: 2px solid #ffcc00;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.5); 
+    margin-top: 25px;
+    max-height: 380px; /* 스크롤을 허용하기 위한 최대 높이 */
+    overflow-y: auto;
+    padding: 15px; /* 로그 상자 내부에 패딩이 적용되도록 보장 */
+}
+
+/* 테마: 미션 로그 상자 헤딩 */
+.RevengeChecker-theme-blue .RevengeChecker-log-box h4 {
+    color: #cc0000;
+    text-align: center;
+    border-bottom: 1px dashed #ffcc00; /* 노란색 점선 구분선 */
+    padding-bottom: 5px;
+    font-size: 1.4em;
+    margin-bottom: 1px;
+}
+
+/* 테마: 타겟 목록 - 목록 항목 강조 */
+.RevengeChecker-theme-blue li {
+    background-color: #400000; /* 타겟을 위한 더 어두운 빨간색 배경 */
+    color: #ffcc00; /* 빨간색 배경 위의 노란색 텍스트 */
+    font-weight: bold;
+    border: 1px solid #ff0000; /* 빨간색 테두리 */
+    padding: 8px 15px;
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 1em;
+
+}
+
+/* 상태 색상 */
+.RevengeChecker-theme-blue .RevengeChecker-status-true {
+    color: #33ff33; /* 성공(SUCCESS)을 위한 밝은 녹색 */
+}
+
+.RevengeChecker-theme-blue .RevengeChecker-status-false {
+    color: #ff4444; /* 실패(FAILURE)를 위한 밝은 빨간색 */
+}
+
+/* 로딩 및 오류 메시지 */
+.loading-message, .error-message {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
+}
+.loading-message {
+    color: #ffcc00; /* 노란색 */
+}
+.error-message {
+    color: #ff0000; /* 빨간색 */
+}

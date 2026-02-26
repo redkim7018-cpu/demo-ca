@@ -1,0 +1,42 @@
+.Covered_All {
+    background-color: rgb(99, 149, 255);
+    border-radius: 10px;
+    position: relative;
+    padding: 20px;
+    width: 800px;
+    height: 600px;
+    box-sizing: border-box;
+}
+
+.Covered_All .Item_with_character {
+    display: block;
+    max-width: 100%; 
+    height: auto;
+}
+
+.Covered_All .Covered_Text {
+    display: flex;
+    background-color: rgb(25, 134, 223);
+    border-radius: 12px;
+    position: absolute;
+    bottom: 30px; /* Covered_All의 padding(20px)보다 약간 크게 설정 */
+    left: 30px; /* Covered_All의 padding(20px)보다 약간 크게 설정 */
+    right: 30px; 
+
+    /* 텍스트 내용 정렬 및 패딩 추가 */
+    padding: 10px 15px;
+    flex-direction: column; /* Notice와 Result를 세로로 배열 */
+    color: white;
+}
+
+.Covered_All .Content {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.Covered_All .Result {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 5px;
+}

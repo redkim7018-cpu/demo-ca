@@ -1,0 +1,10 @@
+.Button .text {
+    font-family: 'RoundedFixedsys';
+    font-weight: bold;
+    -webkit-text-stroke: 4px black;
+    paint-order: stroke fill;
+}
+
+.Button:hover:not(:disabled) {
+  cursor: pointer;
+}

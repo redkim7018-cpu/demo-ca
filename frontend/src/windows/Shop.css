@@ -1,0 +1,80 @@
+.Shop {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.Shop .아이템,
+.Shop .장식 {
+    width: 600px;
+    height: 600px;
+    padding: 10px 10px;
+    box-sizing: border-box;
+
+    background-color: #0064c2;
+    border-radius: 20px;
+}
+
+.Shop .아이템 .item-card-list {
+    display: grid; /* Grid 컨테이너로 설정 */    
+    /* repeat(2, 1fr)는 "1fr 너비를 가진 열 2개를 반복"하라는 의미입니다. */
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 120px;
+
+    row-gap: 5px;
+    column-gap: 5px;
+}
+
+.Shop .장식 .item-card-list {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background-image: url("../images/coming_soon.png");
+    background-size: cover;
+    background-position-x: -150px;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.Shop .sub-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.Shop .sub-section .money {
+    background-color: #333333;
+    border: 5px solid #222222;
+    border-radius: 12px;
+    padding: 12px 20px;
+    display: inline-block;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+    height: 50px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.Shop .sub-section .money .label {
+    font-size: 32px;
+    color: #888888;
+}
+
+.Shop .sub-section .money .amount .number {
+    font-size: 48px;
+    color: #FFD700;
+    -webkit-text-stroke: 4px black;
+    paint-order: stroke fill;
+}
+
+.Shop .sub-section .money .label {
+    font-size: 24px;
+    color: #888888;
+}

@@ -1,0 +1,25 @@
+.SkillSlots {
+    position: relative;
+    width: fit-content;
+}
+
+.SkillSlots .slot-key-overlay {
+    display: flex;
+    padding: 4px;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.SkillSlots .slot-key-overlay .slot-key {
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    background-color: #444;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid gray;
+    border-radius: 10%;
+}

@@ -1,0 +1,213 @@
+.wheel-wrapper {
+    /* 밝고 경쾌한 배경 */
+    background: linear-gradient(160deg, #9fe6ff 0%, #33a8ff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 0;
+    font-family: 'Arial Black', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    width: 800px; 
+    height: 600px;
+}
+
+.wheel-wrapper::before {
+    content: '';
+    position: absolute;
+    left: 40px;
+    top: 47%;
+    transform: translateY(-50%) translateX(-50%);
+    width: 200px; /* 이미지 너비 (조절 가능) */
+    height: 300px; /* 이미지 높이 (조절 가능) */
+    background: url('../images/dao_image.png') no-repeat center bottom / contain; /* 다오 이미지 URL로 교체 */
+    z-index: 0; /* 돌림판 뒤에 오도록 z-index 설정 */
+    transform: translateY(-50%); /* 이미지가 너무 페이지 가장자리로 가지 않도록 약간 중앙으로 이동 */
+    animation: floatCharacter 4s ease-in-out infinite alternate; /* 캐릭터가 살짝 떠오르는 애니메이션 */
+}
+
+/* ⭐️ 배찌 이미지 추가 (오른쪽) */
+.wheel-wrapper::after {
+    content: '';
+    position: absolute;
+    right: 50px;
+    top: 50%;
+    width: 180px; /* 이미지 너비 (조절 가능) */
+    height: 280px; /* 이미지 높이 (조절 가능) */
+    background: url('../images/bazzi_image.png') no-repeat center bottom / contain; /* 배찌 이미지 URL로 교체 */
+    z-index: 0; /* 돌림판 뒤에 오도록 z-index 설정 */
+    transform: translateY(-50%) scaleX(-1); /* 이미지가 너무 페이지 가장자리로 가지 않도록 약간 중앙으로 이동, 좌우 반전 */
+    animation: floatCharacter 4s ease-in-out infinite alternate; /* 캐릭터가 살짝 떠오르는 애니메이션 (시작 지연) */
+}
+
+@keyframes floatCharacter {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+/* 휠 컨테이너 스타일 */
+.wheel-wrapper .wheel-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* margin: 50px auto; 대신 중앙 정렬을 위해 body에서 처리 */
+    position: relative;
+    width: 350px; /* 휠 크기 약간 더 증가 */
+    height: 350px;
+    /* 입체감을 위한 강한 외부 그림자 */
+    box-shadow: 0 0 30px rgba(255, 69, 0, 0.8), /* 외부 빛: 붉은색 (#ff4500) */
+        inset 0 0 15px rgba(0, 0, 0, 0.7); /* 내부 그림자 유지 */
+    border-radius: 50%;
+    /* 컨테이너 중앙에 작은 빛 효과 추가 */
+    background: radial-gradient(circle at center, #ffffff80 0%, transparent 40%);
+
+    margin-top: 20px;
+}
+
+/* 휠 스타일 */
+.wheel-wrapper .spinning-wheel {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    /* 테두리를 더 화려하게 */
+    border: 15px solid #ffe81b; /* 진한 주황/빨강색 테두리 */
+    /* 룰렛 전체에 빛나는 효과 추가 */
+    box-shadow: 0 0 30px rgba(255, 255, 0, 0.8), inset 0 0 15px rgba(0, 0, 0, 0.7);
+    box-sizing: border-box;
+    overflow: hidden;
+    /* 배경은 섹션으로 채워지므로 그대로 유지하거나 제거 가능 (여기서는 제거) */
+    background-color: transparent; 
+    
+    transform: rotate(var(--rotation));
+    transition: transform 5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* 휠의 각 섹션 (파이 조각) */
+.wheel-wrapper .wheel-slice {
+    /* 기존 스타일 유지 */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 50%;
+    transform-origin: 100% 100%;
+    
+    background: var(--slice-bg);
+    transform: rotate(var(--offset)) skewY(calc(90deg - var(--slice-angle)));
+    
+    /* ⭐️ 섹션 구분선 디자인 강화 */
+    border-right: 5px solid #ffd700; /* 황금색 구분선 */
+    box-sizing: border-box;
+}
+
+/* 휠 중앙에 위치하는 고정된 장식 추가 */
+.wheel-wrapper .wheel-container::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px; /* 중앙 원 크기 */
+    height: 60px;
+    border-radius: 50%;
+    /* ⭐️ BnB 로고/핀 스타일 */
+    background: radial-gradient(circle, #fff 0%, #ffc107 70%, #d84315 100%);
+    border: 5px solid #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 30;
+}
+
+/* 휠 섹션 라벨 (텍스트) 스타일 */
+.wheel-wrapper .slice-label {
+    /* 기존 스타일 유지 (강렬한 텍스트 섀도우) */
+    position: absolute;
+    top: 68%;
+    left: 44%; 
+    
+    transform: 
+        translateY(-50%)
+        rotate(calc(var(--slice-angle) / 2 + 15deg))
+        translateZ(0);
+        
+    color: #ffffff;
+    font-weight: 900; 
+    font-family: 'Arial Black', sans-serif;
+    font-size: 0.8em; /* 폰트 크기 약간 더 증가 */
+    text-shadow: 
+        -2px -2px 0 #00000048, /* 윤곽선 강화 */ 
+        2px -2px 0 #000,
+        -2px 2px 0 #000,
+        2px 2px 0 #000,
+        0 0 8px rgba(255, 255, 255, 1); /* 빛나는 효과 강화 */
+
+    -webkit-font-smoothing: antialiased; 
+    -moz-osx-font-smoothing: grayscale;
+        
+    z-index: 10;
+    text-align: center; 
+    width: 50%; 
+}
+
+.wheel-wrapper .pointer {
+    top: -15px; 
+    left: 50%;
+    transform: translateX(-50%) translateY(-100%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent; 
+    border-right: 15px solid transparent; 
+    /* 포인터 디자인을 더 입체적으로 */
+    border-top: 30px solid #ff0000; /* 강렬한 빨간색 */
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.7));
+    z-index: 40; /* 중앙 핀보다 위에 위치 */
+    margin-top: 20px;
+    /* 포인터 깜빡이는 애니메이션 추가 */
+    animation: pointerGlow 1s infinite alternate;
+}
+
+@keyframes pointerGlow {
+    from { border-top-color: #ff0000; }
+    to { border-top-color: #ffaa00; } /* 주황빛으로 깜빡 */
+}
+
+/* 버튼 및 횟수 표시 */
+.wheel-wrapper .remaining-spins-text {
+    margin-top: 320px; /* 휠 크기 증가에 맞게 공간 확보 */
+    font-size: 1.5em; 
+    font-weight: 900;
+    color: #ffd700; /* 황금색으로 변경 */
+    text-shadow: 2px 2px 0 #000, 0 0 10px #ff4500; /* 검은색 윤곽선과 빨간색 빛 */
+    font-family: 'Arial Black', sans-serif;
+}
+
+.wheel-wrapper .spin-button {
+    /* 기존 스타일 유지 (매우 입체적인 버튼) */
+    margin-top: 5px;
+    padding: 5px 20px;
+    font-size: 1.6em; 
+    
+    background: linear-gradient(to bottom, #ffea00, #ffc107);
+    color: #d84315; 
+    border: 5px solid #d84315; 
+    border-radius: 12px;
+    box-shadow: 0 7px #d84315, 0 12px 20px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+}
+
+.wheel-wrapper .spin-button:active {
+    box-shadow: 0 2px #d84315, 0 5px 10px rgba(0, 0, 0, 0.5);
+    transform: translateY(5px); /* 눌리는 효과 증가 */
+}
+
+.wheel-wrapper .result-text {
+    margin-top: 15px;
+    font-size: 1.4em;
+    font-weight: 900;
+    text-align: center;
+    /* 승리 시 화려한 색상 */
+    color: #ffffff; 
+    text-shadow: 3px 3px 0 #ff4500, 0 0 20px #ffea00; /* 빨간색 윤곽선과 강한 노란색 빛 */
+    font-family: 'Arial Black', sans-serif;
+}

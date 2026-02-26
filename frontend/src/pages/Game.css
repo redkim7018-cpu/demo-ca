@@ -1,0 +1,238 @@
+.Game {
+  text-align: center;
+  height: 100%;
+  width: 100%;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.Game .main-section,
+.Game .sub-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.Game .main-section {
+  gap: 5px;
+}
+
+.Game .main-section .gameboard {
+  width: 800px;
+  /* 게임판 너비 */
+  height: 600px;
+  /* 게임판 높이 */
+  border: 2px solid black;
+  position: relative;
+  /* 안에 있는 플레이어들을 절대좌표 배치 가능 */
+  margin: 0 auto;
+  /* 가운데 정렬 */
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: #ebe534;
+  border-radius: 10px;
+  border: 10px solid #333333;
+}
+
+.Game .main-section .gameboard .board-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.Game .main-section .gameboard .board-row .board-cell {
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.Game .main-section .gameboard .board-row .board-cell.block {
+  background-image: url('../images/block.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.Game .main-section .gameboard .board-row .board-cell.bomb {
+  background-image: url('../images/bomb1.gif');
+  background-size: 80px 80px;
+  background-position-x: -15px;
+  background-position-y: -30px;
+  background-repeat: no-repeat;
+}
+
+.Game .main-section .gameboard .board-row .board-cell.burst,
+.Game .main-section .gameboard .player.dying {  
+  background-image: url('../images/burst.gif');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.Game .main-section .gameboard .board-row .board-cell.물풍선 {
+  background-image: url('../images/bomb.png');
+  background-size: 40px 60px;
+  background-position-x: 6px;
+  background-repeat: no-repeat;
+}
+
+.Game .main-section .gameboard .board-row .board-cell.물약 {
+  background-image: url('../images/potion.png');
+  background-size: 25px 45px;
+  background-position-x: 15px;
+  background-repeat: no-repeat;
+}
+
+.Game .main-section .gameboard .board-row .board-cell.스피드업 {
+  background-image: url('../images/speed.png');
+  background-size: 35px 55px;
+  background-position-x: 10px;
+  background-repeat: no-repeat;
+}
+
+.Game .main-section .gameboard .board-row .board-cell.돈 {
+  background-image: url('../images/money.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.Game .main-section .gameboard .player {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-weight: bold;
+  border: 5px solid black;
+  box-sizing: border-box;
+  transition: opacity 1s ease; /* 1초 동안 부드럽게 변화 */
+}
+
+.Game .main-section .gameboard .player .player-name {
+  color: white;
+  -webkit-text-stroke: 4px black;
+  paint-order: stroke fill;
+  transition: color 8s ease;
+}
+
+.Game .main-section .gameboard .player.dying .player-name {
+  color: rgba(0, 0, 0, 0);
+}
+
+.Game .main-section .gameboard .player.shielded {
+  background-image: url('../images/shielding.gif');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.Game .main-section .gameboard .player.dead {
+  background-color: gray;
+  opacity: 0;
+}
+
+.Game .main-section .Chat {
+  z-index: 90000;
+}
+
+@keyframes blinkUpOut {
+  0% { opacity: 1; }
+  10% { opacity: 0; }
+  20% { opacity: 1; }
+  30% { opacity: 0; }
+  40% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.Game .main-section .game-start {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  color: orange;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  font-size: 96px;
+  font-weight: bold;
+  -webkit-text-stroke: 8px black;
+  paint-order: stroke fill;
+  animation: blinkUpOut 1s steps(1, end) forwards;
+}
+
+.Game .main-section .game-set {
+  position: absolute;
+  display: block;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  transition: transform 1.5s linear;
+  transform: translateY(-2000px);
+}
+
+.Game .main-section .game-set.show {
+  transform: translateY(0);
+}
+
+.Game .main-section .game-set .outcome {
+  font-size: 96px;
+  font-weight: bold;
+  -webkit-text-stroke: 8px black;
+  paint-order: stroke fill;
+  margin-bottom: 20px;
+}
+
+.Game .main-section .game-set .player-list {
+  font-size: 24px;
+  color: white;
+  background-color: rgba(0.5, 0.5, 0.5, 0.5);
+  width: calc(100% - 40px);
+  padding: 20px;
+  border-radius: 20px;
+  border: 4px solid rgba(0.2, 0.2, 0.2, 0.5);
+  box-sizing: border-box;
+}
+
+.Game .main-section .game-set .player-list .player .level {
+  color: yellow;
+}
+
+.Game .sub-section {
+  height: 750px;
+  width: fit-content;
+  gap: 20px;
+  background-color: #0064c2;
+  border-radius: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+  color: white;
+}
+
+.Game .sub-section .players {
+  flex-grow: 1;
+  width: 250px;
+  background-color: #1f8ae0;
+  border-radius: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.Game .sub-section .info-section .current-item-title {
+  padding: 10px 0;
+}

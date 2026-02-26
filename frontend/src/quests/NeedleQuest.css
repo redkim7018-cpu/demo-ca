@@ -1,0 +1,70 @@
+.needle-quest {
+  width: 800px;
+  height: 600px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  background-image: url("../images/cbz.png");
+}
+
+/* 🟡 아래쪽에 작게 배치된 퀘스트 UI */
+.needle-quest .quest-overlay {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  background-color: rgba(255, 255, 255, 0.4); /* 반투명 */
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', sans-serif;
+  backdrop-filter: blur(4px);
+}
+
+/* 기타 스타일 동일, 필요시 색상 튜닝 가능 */
+.needle-quest .quest-overlay h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+.needle-quest .true {
+  color: green;
+  font-weight: bold;
+}
+.needle-quest .false {
+  color: red;
+  font-weight: bold;
+}
+.needle-quest .completed {
+  color: limegreen;
+  font-weight: bold;
+}
+.needle-quest .incomplete {
+  color: gray;
+  font-weight: bold;
+}
+.needle-quest .reward-button {
+  margin-top: 12px;
+  padding: 8px 16px;
+  font-size: 14px;
+  background-color: gold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+}
+.needle-quest .reward-button:disabled {
+  background-color: lightgray;
+  color: #666;
+  cursor: not-allowed;
+}
+.needle-quest .exp-gain {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #4caf50;
+}

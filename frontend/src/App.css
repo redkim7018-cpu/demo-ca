@@ -1,0 +1,19 @@
+.App {
+  flex-grow: 1;
+
+  text-align: center;
+  height: 100%;
+  width: 100%;
+  max-width: 1300px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  background-color: #00ccfa;
+  background-repeat: repeat;
+
+  border-radius: 20px;
+  overflow: hidden;
+}

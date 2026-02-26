@@ -1,0 +1,102 @@
+.Chat {
+    position: absolute;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: #0064c2;
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.Chat * {    
+    font-family: "Noto Sans KR";
+}
+
+.Chat.hidden {
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+    padding: 0;
+    -webkit-text-stroke: 4px black;
+    paint-order: stroke fill;
+}
+
+.Chat .title {
+    display: none;
+}
+
+.Chat .submit {
+    user-select: none
+}
+
+.Chat .submit.hidden {
+    display: none;
+}
+
+.Chat .messageBox.hidden {
+    border: none;
+}
+
+.Chat .input_section input.hidden {
+    border: none;
+    background-color: transparent;
+}
+
+.Chat .messageBox {
+    flex-grow: 1;
+    text-align: left;
+    /* text-shadow: 1px 1px 0 black; */
+    padding: 10px;
+    box-sizing: border-box;
+
+    overflow-y: scroll;
+
+    /* 스크롤바 삭제 */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* 스크롤바 삭제 */
+.Chat .messageBox::-webkit-scrollbar {
+    display: none;
+}
+
+.Chat .message_line .player_name {
+    color: lightgray;
+}
+
+.Chat .message_line .message {
+    color: white;
+}
+
+.Chat .message_line .message.client_join {
+    color: #78e6ff;
+}
+
+.Chat .message_line .message.client_exit {
+    color: #eb4242;
+}
+
+.Chat .input_section {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.Chat .input_section input {
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    background-color: #1f8ae0;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.Chat .input_section input {
+    flex-grow: 1;
+}

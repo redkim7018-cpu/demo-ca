@@ -1,0 +1,25 @@
+.Footer {
+    display: flex;
+    justify-content: right;
+    gap: 20px;
+    width: 100%;
+    padding: 20px 0 0 0;
+    box-sizing: border-box;
+    background-color: #0064c2;
+}
+
+.Footer .my-page .my-page-contents .내정보{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 20px;
+    font-size: 24px;
+}
+
+.Footer .my-page .my-page-contents .quest-wrapper {
+    background-color: #0064c2;
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 10px;
+}

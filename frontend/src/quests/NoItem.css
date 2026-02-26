@@ -1,0 +1,48 @@
+/* --- 새로운 스타일: 노-아이템 미션 관련 스타일 --- */
+
+/* 노-아이템 승리 상자의 기본 스타일 - 고정된 크기와 테마 모양을 재사용합니다 */
+.NoItem-container {
+    width: 800px;
+    height: 600px;
+    
+    /* 전체적인 구조 */
+    border: 5px solid #00c4ff; /* 대비를 위한 밝은 파란색 테두리 */
+    box-shadow: 0 0 15px rgba(0, 196, 255, 0.6); /* 상자 주변의 부드러운 빛 효과 */
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    
+    /* 레트로 기본 스타일 */
+    font-size: 1.1em; /* 적절한 기본 크기 */
+    background-color: #003366; /* 메인 상자를 위한 짙은 네이비 블루 */
+    color: #c0c0c0; /* 높은 대비를 위한 밝은 회색 텍스트 (터미널처럼) */
+}
+
+/* 노-아이템 상태 헤딩 (빨간색 점선을 밝은 아쿠아 색상으로 덮어쓰기) */
+.NoItem-container h3 {
+    color: #00ffff; /* 헤딩을 위한 밝은 아쿠아/시안 색상 */
+    border-bottom: 3px dashed #00ffff;
+}
+
+/* 노-아이템 성공/실패 상태 텍스트 (밝은 시안색과 같은 눈에 띄는 색상 사용) */
+.NoItem-container .NoItem-status-true {
+    color: #00ffff; /* 성공(SUCCESS)을 위한 밝은 시안 */
+}
+
+.NoItem-container .NoItem-status-false {
+    color: #ff00ff; /* 실패(FAILURE)를 위한 마젠타/밝은 핑크 (높은 대비의 경고색) */
+}
+
+/* 노-아이템 로그 상자 (내부 성공/실패 메시지 상자 지정) */
+.NoItem-container .NoItem-log-box {
+    background-color: #001a40; /* 매우 어두운 내부 상자 */
+    color: #c0c0c0; 
+    border: 2px solid #ffcc00;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.5); 
+    margin-top: 25px;
+    max-height: 380px; /* 스크롤을 허용하기 위한 최대 높이 */
+    overflow-y: auto;
+    padding: 15px; /* 로그 상자 내부에 패딩이 적용되도록 보장 */
+}

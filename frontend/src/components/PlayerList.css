@@ -1,0 +1,127 @@
+/* player 프로필을 위한  */
+
+.ranking-container.retro-style { /*플레이어 한명 박스당 칸*/
+    width: 100%;
+    max-width: 320px; 
+    background-color: transparent; 
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ranking-header { /*랭킹 제목*/
+    background-color: #007bff; 
+    color: #00046a;
+    padding: 10px 20px;
+    border: 3px solid #0056b3; 
+    border-radius: 8px; 
+    text-align: center;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.3), /* 내부 그림자 */
+                0 4px 0 rgba(0, 0, 0, 0.2); /* 외부 그림자 */
+    cursor: default;
+    letter-spacing: 1px;
+}
+
+.player-ranking-table {
+    width: 100%;
+    border-collapse: separate; 
+    border-spacing: 0 5px; 
+    table-layout: fixed;
+}
+
+.player-ranking-table tbody tr { /*플레이어 박스 이하 "카드"*/
+    display: flex;
+    background-color: #007bff; 
+    border: 3px solid #0056b3; 
+    border-radius: 8px;
+    margin-bottom: 5px;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.3),
+                0 4px 0 rgba(0, 0, 0, 0.2);
+    color: #ffffff; 
+    text-shadow: 1px 1px #0056b3; 
+    font-size: 0.95em; 
+}
+
+.player-ranking-table tbody tr:hover { /*카드에 마우스 이동시 스타일*/
+    background-color: #0069d9; 
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.3),
+                0 2px 0 rgba(0, 0, 0, 0.1); 
+    transform: translateY(-2px); 
+}
+
+/* 이하 각 카드당 스타일 */
+.player-ranking-table td {
+    padding: 0; 
+    border: none; 
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+}
+
+.rank-cell {
+    width: 15%; 
+    max-width: 50px;
+    padding-left: 10px;
+}
+
+.nickname-cell {
+    flex-grow: 1; 
+    justify-content: flex-start; 
+    padding-left: 5px;
+}
+
+.level-cell {
+    width: 20%;
+    max-width: 60px;
+    padding-right: 10px;
+}
+
+
+.rank-content,
+.level-content {
+    padding: 8px 0px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%; 
+    text-align: center;
+}
+
+.player-info-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    padding: 8px 0;
+}
+
+
+
+/* 메달 배치를 이용한 스타일링*/
+.medal-badge {
+    font-size: 1.1em; 
+    vertical-align: middle;
+    text-shadow: none; 
+}
+
+
+.tab-list button {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 15px;
+    border: 2px solid #0056b3;
+    border-radius: 5px;
+    margin-right: 5px;
+    font-size: 0.8em;
+    text-shadow: 1px 1px #0056b3;
+}
+
+.tab-list button.active {
+    background-color: #0056b3;
+    border-color: #003d80;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+}
